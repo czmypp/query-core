@@ -16,8 +16,9 @@ public interface InsertMapper {
      * @Author: clint
      * @Date: 2020/8/28 12:03
      */
-    @InsertProvider(type = IntegerFactory.class, method = "insert")
+
     @ResultType(Integer.class)
+    @InsertProvider(type = IntegerFactory.class, method = "insert")
     Integer insert(@Param("ew") InsertCondition session);
 
 

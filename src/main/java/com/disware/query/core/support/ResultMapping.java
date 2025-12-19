@@ -1,11 +1,11 @@
 package com.disware.query.core.support;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import core.MultipartData;
 import plugin.TypePlugin;
 import weapon.KeyWeapons;
 import weapon.Strings;
-
 import java.io.Serializable;
 import java.lang.reflect.Field;
 import java.math.BigDecimal;
@@ -26,7 +26,7 @@ public class ResultMapping extends MultipartData implements Serializable {
 
     private static Set<Class<?>> BASIC_WRAPPED_TYPES = new HashSet<>(8);
 
-    public ResultMapping () {
+    public ResultMapping() {
         install((TypePlugin<Timestamp, LocalDateTime>) input -> {
             Instant instant = input.toInstant();
             ZoneId zone = ZoneId.systemDefault();
@@ -59,12 +59,15 @@ public class ResultMapping extends MultipartData implements Serializable {
 
         for (Field field : fields) {
             Class<?> type = field.getType();
-            if (!BASIC_WRAPPED_TYPES.contains(type)) {
-                String prefix = this.getTable(type);
-                if (deep) {
-                    result.include(field.getName(), this.reflex(type, true));
-                } else {
-                    result.include(field.getName(), this.get(prefix, "", type, true));
+            TableField tableField = field.getDeclaredAnnotation(TableField.class);
+            if (tableField == null) {
+                if (!BASIC_WRAPPED_TYPES.contains(type)) {
+                    String prefix = this.getTable(type);
+                    if (deep) {
+                        result.include(field.getName(), this.reflex(type, true));
+                    } else {
+                        result.include(field.getName(), this.get(prefix, "", type, true));
+                    }
                 }
             }
         }

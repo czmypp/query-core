@@ -21,7 +21,7 @@
     </build>
     <properties>
         <mybatis-plus.version>3.3.0</mybatis-plus.version>
-        <multipart.version>1.0.3-RELEASE</multipart.version>
+        <multipart.version>1.0.4-RELEASE</multipart.version>
         <lombok.version>1.18.12</lombok.version>
     </properties>
 

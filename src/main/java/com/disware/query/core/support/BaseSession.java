@@ -232,9 +232,13 @@ public class BaseSession extends SQL implements DialectProcessor {
             field.setAccessible(true);
             Object value = field.get(object);
             if (value != null) {
-                columns.add(getFieldWithTableName(field.getName(), this.dialect, as));
+                TableField declaredAnnotation = field.getDeclaredAnnotation(TableField.class);
+                if (declaredAnnotation == null) {
+                    columns.add(getFieldWithTableName(field.getName(), this.dialect, as));
+                }
             }
             field.setAccessible(false);
+
         }
         return columns.toArray(new String[]{});
     }
@@ -254,7 +258,10 @@ public class BaseSession extends SQL implements DialectProcessor {
             field.setAccessible(true);
             Object value = field.get(object);
             if (value != null) {
-                values.add("'"+value.toString()+"'");
+                TableField declaredAnnotation = field.getDeclaredAnnotation(TableField.class);
+                if (declaredAnnotation == null) {
+                    values.add("'" + value.toString() + "'");
+                }
             }
             field.setAccessible(false);
         }
@@ -264,10 +271,11 @@ public class BaseSession extends SQL implements DialectProcessor {
     String getTableName(Class<?> aClass) {
         BaseSession.DomainInfo domain = getDomainFromClass(aClass);
         String tableName;
-        if (Strings.isNullOrEmpty(domain.getSchema()))
+        if (Strings.isNullOrEmpty(domain.getSchema())) {
             tableName = domain.getName();
-        else
+        } else {
             tableName = domain.getSchema().concat(".").concat(domain.getName());
+        }
         return tableName;
     }
 

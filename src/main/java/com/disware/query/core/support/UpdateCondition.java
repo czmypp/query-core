@@ -104,7 +104,7 @@ public class UpdateCondition extends BaseSession {
         String sets[] = new String[columns.length];
         String[] values = getValuesFromClass();
         for (int i = 0; i < values.length; i++) {
-            values[i]="'"+values[i]+"'";
+            values[i]=values[i];
             sets[i] = columns[i] + "=" + values[i];
         }
         SET(sets);

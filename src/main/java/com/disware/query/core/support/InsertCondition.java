@@ -51,8 +51,9 @@ public class InsertCondition extends BaseSession {
      * @Date: 2020/8/28 12:06
      */
     public InsertCondition schema(String schema) {
-        if (schema != null)
+        if (schema != null) {
             newSchema = schema;
+        }
         return this;
     }
 
@@ -75,8 +76,9 @@ public class InsertCondition extends BaseSession {
      */
     @SneakyThrows
     public InsertCondition where(Callable<String> callback) {
-        if (null == callback)
+        if (null == callback) {
             return this;
+        }
         String call = callback.call();
         if (!Strings.isNullOrEmpty(call))
             WHERE(call);

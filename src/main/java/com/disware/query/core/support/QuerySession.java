@@ -178,6 +178,10 @@ public class QuerySession extends BaseSession implements Joinable {
         return this;
     }
 
+    public QuerySession orderBy(String... sars) {
+        ORDER_BY(sars);
+        return this;
+    }
 
     /**
      * 入口类
